@@ -1,5 +1,5 @@
 ---
-title: "Prettier Code Formatting Configuration"
+title: "Siget Prettier Formatting and EditorConfig Reference"
 sidebarTitle: "Prettier"
 description: "Reference for Siget's Prettier configuration, including printWidth, singleQuote settings, and the Angular HTML parser override for template formatting."
 ---
@@ -80,3 +80,33 @@ This ensures every file committed to version control is already formatted, elimi
 ## EditorConfig
 
 Siget also includes an `.editorconfig` file at the project root. EditorConfig handles low-level editor settings — such as indentation style, indentation size, end-of-line character, and trailing newlines — before Prettier runs. The two tools complement each other: EditorConfig normalises what the editor inserts as you type, while Prettier reformats the full file on save.
+
+```text
+# Editor configuration, see https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.ts]
+quote_type = single
+ij_typescript_use_double_quotes = false
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+```
+
+| Section | Setting | Value | Purpose |
+|---------|---------|-------|---------|
+| `[*]` | `indent_style` | `space` | All files use spaces, not tabs |
+| `[*]` | `indent_size` | `2` | Two-space indentation across the project |
+| `[*]` | `insert_final_newline` | `true` | Files always end with a newline |
+| `[*]` | `trim_trailing_whitespace` | `true` | Trailing spaces are stripped on save |
+| `[*.ts]` | `quote_type` | `single` | TypeScript files prefer single quotes |
+| `[*.md]` | `max_line_length` | `off` | No line-length limit in Markdown files |
+| `[*.md]` | `trim_trailing_whitespace` | `false` | Trailing spaces in Markdown files are preserved (used for line breaks) |

@@ -1,5 +1,5 @@
 ---
-title: "Building Siget for Production"
+title: "Building Siget for Production Using the Angular CLI"
 sidebarTitle: "Build"
 description: "Learn how to create Angular production builds with output hashing and bundle budgets in Siget using the modern @angular/build:application builder."
 ---
@@ -93,8 +93,7 @@ The `initial` budget covers everything loaded on the first page visit — the ma
 
 <Tip>
   Pass `--stats-json` to generate a `stats.json` file inside `dist/` that you
-  can feed into tools like [webpack-bundle-analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer)
-  or the [Angular Bundle Analyzer](https://www.npmjs.com/package/ng-bundle-analyzer)
+  can feed into tools like the [Angular Bundle Analyzer](https://www.npmjs.com/package/ng-bundle-analyzer)
   to visualise exactly what is contributing to your bundle size.
 
   ```bash

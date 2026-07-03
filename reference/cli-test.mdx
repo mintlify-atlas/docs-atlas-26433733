@@ -1,7 +1,7 @@
 ---
-title: "ng test — Run Unit Tests with Vitest"
+title: "Siget ng test — Run Unit Tests with Vitest Runner"
 sidebarTitle: "ng test"
-description: "Execute Siget's unit tests with ng test, powered by Vitest via @angular/build:unit-test. Covers watch mode, include/exclude patterns, and CI configuration tips."
+description: "Run Siget's unit tests with ng test via @angular/build:unit-test and Vitest. Covers watch mode, include/exclude patterns, and CI one-shot configuration."
 ---
 
 The `ng test` command runs the Siget unit test suite using [Vitest](https://vitest.dev/) through the `@angular/build:unit-test` builder. Vitest is a fast, Vite-native test runner that integrates natively with the Angular build pipeline, providing instant feedback during development. The `jsdom` environment is included in the project's dev dependencies to simulate a real browser DOM inside the Node.js test process.
@@ -18,7 +18,6 @@ npm test
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `--watch` | boolean | `true` in dev | Run tests in watch mode, re-running on file changes |
-| `--browsers` | string[] | — | Specify one or more browser targets to run tests in |
 | `--include` | string[] | — | Glob patterns selecting which test files to include |
 | `--exclude` | string[] | — | Glob patterns for test files to exclude |
 

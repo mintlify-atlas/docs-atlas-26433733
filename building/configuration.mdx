@@ -1,5 +1,5 @@
 ---
-title: "Build Configurations and Angular CLI Options"
+title: "Angular Build Configurations and CLI Options in Siget"
 sidebarTitle: "Configuration"
 description: "Explore Angular build configurations, environment-specific settings, build targets, and asset management in Siget's angular.json setup."
 ---
@@ -163,8 +163,8 @@ This means component styles written directly in the `styles` metadata property â
 <Tip>
   You can add custom named configurations for additional environments such as
   `staging` or `uat` without touching existing configurations. Define the new
-  configuration in `angular.json` and combine it with the production settings
-  using `"extends"` to avoid duplicating budget and hashing options:
+  configuration inside the `configurations` block in `angular.json`, explicitly
+  listing every option the build should apply:
 
   ```json
   "staging": {

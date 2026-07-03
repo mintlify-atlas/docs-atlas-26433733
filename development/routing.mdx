@@ -1,5 +1,5 @@
 ---
-title: "Client-Side Routing with Angular Router"
+title: "Setting Up Client-Side Routing with Angular Router in Siget"
 sidebarTitle: "Routing"
 description: "Learn how Angular Router is pre-configured in Siget via provideRouter, how to define routes, and how to enable lazy loading with loadComponent."
 ---
@@ -80,7 +80,7 @@ export const appConfig: ApplicationConfig = {
 
 ## Lazy Loading with `loadComponent`
 
-For larger applications you can defer loading a component's JavaScript bundle until the route is actually visited. Replace the `component` property with `loadComponent` and a dynamic import:
+For larger applications you can defer loading a component's JavaScript bundle until the route is actually visited. The following example is **illustrative** — Siget's starter `app.routes.ts` ships with an empty routes array and no lazy-loaded routes. As your project grows, replace the `component` property with `loadComponent` and a dynamic import:
 
 ```typescript
 import { Routes } from '@angular/router';

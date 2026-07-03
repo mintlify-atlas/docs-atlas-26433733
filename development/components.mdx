@@ -1,5 +1,5 @@
 ---
-title: "Building Angular Standalone Components in Siget"
+title: "How to Generate and Use Standalone Components in Siget"
 sidebarTitle: "Components"
 description: "Explore how Siget uses Angular 21 standalone components, how to generate new ones with the CLI, and how Angular Signals power reactive state."
 ---
@@ -63,8 +63,8 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-my-feature',
   imports: [],
-  template: `<p>my-feature works!</p>`,
-  styles: []
+  templateUrl: './my-feature.html',
+  styleUrl: './my-feature.scss'
 })
 export class MyFeatureComponent {}
 ```
