@@ -1,0 +1,57 @@
+---
+title: "ng test — Run Unit Tests with Vitest"
+sidebarTitle: "ng test"
+description: "Execute Siget's unit tests with ng test, powered by Vitest via @angular/build:unit-test. Covers watch mode, include/exclude patterns, and CI configuration tips."
+---
+
+The `ng test` command runs the Siget unit test suite using [Vitest](https://vitest.dev/) through the `@angular/build:unit-test` builder. Vitest is a fast, Vite-native test runner that integrates natively with the Angular build pipeline, providing instant feedback during development. The `jsdom` environment is included in the project's dev dependencies to simulate a real browser DOM inside the Node.js test process.
+
+## Synopsis
+
+```bash
+ng test [project] [options]
+npm test
+```
+
+## Options
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `--watch` | boolean | `true` in dev | Run tests in watch mode, re-running on file changes |
+| `--browsers` | string[] | — | Specify one or more browser targets to run tests in |
+| `--include` | string[] | — | Glob patterns selecting which test files to include |
+| `--exclude` | string[] | — | Glob patterns for test files to exclude |
+
+## Examples
+
+```bash
+# Start the test runner in interactive watch mode
+ng test
+
+# Run the full suite once and exit (ideal for CI)
+ng test --watch false
+```
+
+## Test Builder
+
+Siget's `test` architect target in `angular.json` uses `@angular/build:unit-test`:
+
+```json
+"test": {
+  "builder": "@angular/build:unit-test"
+}
+```
+
+The builder delegates test execution to Vitest and automatically discovers `*.spec.ts` files throughout the `src/` tree. No additional configuration file is required — the Angular build system wires up the TypeScript compiler and jsdom environment for you.
+
+<Note>
+  Siget uses **Vitest ^4.0.8** (declared in `devDependencies`) together with **jsdom ^28.0.0**. jsdom provides a simulated browser DOM so components that rely on browser APIs can be tested without launching a real browser.
+</Note>
+
+<Tip>
+  When running tests in a CI environment, pass `--watch false` to ensure the test runner executes the suite once and exits with the appropriate status code instead of waiting indefinitely for file changes:
+
+  ```bash
+  ng test --watch false
+  ```
+</Tip>

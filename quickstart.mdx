@@ -1,47 +1,139 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Siget in Minutes"
+sidebarTitle: "Quickstart"
+description: "Clone Siget, install dependencies, and spin up a live Angular 21 dev server with hot reloading and Vitest unit tests in just a few commands."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Siget is designed to go from zero to a running Angular 21 application as fast as possible. This guide walks through every step — from installing prerequisites to seeing your app live in the browser and running your first unit test with Vitest.
 
 ## Prerequisites
 
-Before you begin, you must have:
+Before you begin, make sure the following tools are available in your environment:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+| Tool | Recommended Version | Notes |
+|---|---|---|
+| **Node.js** | LTS (20.x or 22.x) | Required to run Angular CLI and npm |
+| **npm** | 10.9.0 | Declared as `packageManager` in `package.json` |
+| **Angular CLI** | 21.x | Used for `serve`, `build`, and `test` commands |
 
-## Get started
+Install the Angular CLI globally if you haven't already:
+
+```bash
+npm install -g @angular/cli
+```
+
+Verify your installation:
+
+```bash
+ng version
+```
+
+## Setup
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Clone the Repository">
+    Clone the Siget repository from GitHub and navigate into the project directory:
 
     ```bash
-    npm install your-package
+    git clone https://github.com/kevinrodriguezmorales/siget.git
+    cd siget
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Install Dependencies">
+    Install all project dependencies using npm. Siget declares `"packageManager": "npm@10.9.0"`, so npm is the recommended package manager:
 
     ```bash
-    your-cli init
+    npm install
     ```
+
+    This installs both runtime dependencies (Angular packages, RxJS) and dev dependencies (Angular CLI, Vitest, Prettier, TypeScript).
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Start the Development Server">
+    Start the local development server using either of these equivalent commands:
+
+    <CodeGroup>
+      ```bash npm script
+      npm start
+      ```
+
+      ```bash Angular CLI
+      ng serve
+      ```
+    </CodeGroup>
+
+    The Angular CLI will compile the application and start a dev server using the `@angular/build:dev-server` builder. By default it targets the `development` build configuration, which disables optimization and enables source maps for easier debugging.
+
+    <Tip>
+      The development server supports **hot module reloading** — any change you save to a source file is instantly reflected in the browser without a full page refresh, preserving application state wherever possible.
+    </Tip>
+  </Step>
+
+  <Step title="Open the Application">
+    Once the server is running, open your browser and navigate to:
+
     ```
+    http://localhost:4200
+    ```
+
+    <Note>
+      The Angular CLI always serves the application on **http://localhost:4200** by default. If that port is already in use, you can specify an alternative with `ng serve --port 4300`.
+    </Note>
+  </Step>
+
+  <Step title="Run the Unit Tests">
+    Siget uses [Vitest](https://vitest.dev/) as the test runner, integrated through the `@angular/build:unit-test` builder. Run the full test suite with:
+
+    <CodeGroup>
+      ```bash npm script
+      npm test
+      ```
+
+      ```bash Angular CLI
+      ng test
+      ```
+    </CodeGroup>
+
+    Vitest will discover all `*.spec.ts` files in the project — starting with `src/app/app.spec.ts` — and report results directly in the terminal.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Available Scripts
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+All scripts defined in `package.json` are available via npm:
+
+| Command | Underlying Command | Description |
+|---|---|---|
+| `npm start` | `ng serve` | Start the development server with hot reloading |
+| `npm run build` | `ng build` | Compile a production-optimized build into `dist/` |
+| `npm run watch` | `ng build --watch --configuration development` | Rebuild automatically on file changes (dev mode) |
+| `npm test` | `ng test` | Run unit tests with Vitest |
+
+## Code Scaffolding
+
+The Angular CLI can generate new components, directives, pipes, and more using its built-in schematics. Because Siget configures `"style": "scss"` in `angular.json`, all generated components will automatically use SCSS:
+
+```bash
+ng generate component component-name
+```
+
+To see all available schematics:
+
+```bash
+ng generate --help
+```
+
+## Building for Production
+
+To compile an optimized production bundle:
+
+```bash
+ng build
+```
+
+Build artifacts are output to the `dist/` directory. The production configuration enables output hashing for long-term caching and enforces bundle size budgets (500 kB warning, 1 MB error for the initial bundle).
+
+<Note>
+  The default build configuration is **production**. To build with source maps and without optimization, use `ng build --configuration development` or run `npm run watch` for a continuous development build.
+</Note>

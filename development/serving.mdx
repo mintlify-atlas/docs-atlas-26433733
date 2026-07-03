@@ -1,0 +1,101 @@
+---
+title: "Running the Siget Development Server"
+sidebarTitle: "Dev Server"
+description: "Learn how to start and configure the Angular development server in Siget, including common flags, build configurations, and environment differences."
+---
+
+The Siget project ships with Angular's built-in development server, powered by the `@angular/build:dev-server` builder. It provides fast incremental rebuilds, hot module replacement, and detailed error overlays — everything you need to iterate quickly without any extra configuration.
+
+## Starting the Server
+
+The simplest way to start the server is to run either of the following commands from the project root:
+
+```bash
+npm start
+# or equivalently
+ng serve
+```
+
+The server compiles the application, begins listening on `http://localhost:4200`, and automatically reloads the browser whenever a source file changes. You do not need to restart the process between edits.
+
+## Serve Configuration in `angular.json`
+
+Siget's `angular.json` wires the `serve` architect target to `@angular/build:dev-server` and maps each named configuration to the corresponding build target:
+
+```json
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "configurations": {
+    "production": {
+      "buildTarget": "siget:build:production"
+    },
+    "development": {
+      "buildTarget": "siget:build:development"
+    }
+  },
+  "defaultConfiguration": "development"
+}
+```
+
+The `defaultConfiguration` is `development`, so a plain `ng serve` always starts in development mode. Passing `--configuration production` switches it to the production build target.
+
+## Common Flags
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--port` | `4200` | Port to listen on |
+| `--host` | `localhost` | Host to bind |
+| `--open` | `false` | Opens the browser automatically after the build succeeds |
+| `--configuration` | `development` | Build configuration to use (`development` or `production`) |
+
+### Examples
+
+```bash
+# Start on a custom port
+ng serve --port 3000
+
+# Start and open the browser automatically
+ng serve --open
+
+# Start using the production build configuration
+ng serve --configuration production
+```
+
+## Development vs. Production Mode
+
+The `development` and `production` build configurations differ in several important ways. Siget's `angular.json` defines them explicitly under the `build` architect target:
+
+```json
+"configurations": {
+  "production": {
+    "budgets": [
+      { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+      { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+    ],
+    "outputHashing": "all"
+  },
+  "development": {
+    "optimization": false,
+    "extractLicenses": false,
+    "sourceMap": true
+  }
+}
+```
+
+| Aspect | Development | Production |
+|--------|-------------|------------|
+| Optimization | Off | On (minification, tree-shaking) |
+| Source maps | Enabled | Disabled by default |
+| Output hashing | Off | All files hashed |
+| License extraction | Off | On |
+| Bundle size budgets | Not enforced | Enforced with warning/error thresholds |
+
+Running `ng serve --configuration production` is useful for catching budget violations or testing the optimized bundle locally before deploying.
+
+<Note>
+  Once the server starts, your application is available at [http://localhost:4200](http://localhost:4200). The terminal will display the exact URL and confirm when the build is ready.
+</Note>
+
+<Tip>
+  Add the `--open` flag to have the Angular CLI automatically launch your default browser as soon as the initial build finishes: `ng serve --open`.
+</Tip>

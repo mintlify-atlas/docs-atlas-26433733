@@ -1,0 +1,82 @@
+---
+title: "Prettier Code Formatting Configuration"
+sidebarTitle: "Prettier"
+description: "Reference for Siget's Prettier configuration, including printWidth, singleQuote settings, and the Angular HTML parser override for template formatting."
+---
+
+Siget uses Prettier `^3.8.1` for consistent, automated code formatting across all TypeScript source files and Angular HTML templates. A single `.prettierrc` file at the project root contains the complete configuration, keeping formatting rules explicit and easy to adjust.
+
+## Configuration File
+
+```json
+{
+  "printWidth": 100,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "angular"
+      }
+    }
+  ]
+}
+```
+
+## Options Reference
+
+| Option | Value | Description |
+|--------|-------|-------------|
+| `printWidth` | `100` | Maximum line length before Prettier wraps to the next line |
+| `singleQuote` | `true` | Use single quotes (`'`) instead of double quotes (`"`) in TypeScript and JavaScript files |
+| `parser` (html override) | `angular` | Use the Angular-aware HTML parser for all `*.html` files |
+
+<Note>
+  The `angular` parser understands Angular-specific template syntax — including structural directives like `*ngFor` and `*ngIf`, two-way bindings like `[(ngModel)]`, event bindings like `(click)`, and property bindings like `[disabled]`. Using the default `html` parser would mis-format or break these expressions.
+</Note>
+
+## Running Prettier
+
+You can invoke Prettier directly via `npx` or through any script you add to `package.json`.
+
+```bash
+# Format all files in the project
+npx prettier --write .
+
+# Check formatting without writing any changes (useful in CI)
+npx prettier --check .
+
+# Format a specific file
+npx prettier --write src/app/app.ts
+```
+
+<Tip>
+  Add a `format` script to `package.json` so formatting is a first-class project command:
+
+  ```json
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  }
+  ```
+
+  Then run `npm run format` to format the entire project, or `npm run format:check` in your CI pipeline to enforce consistent style.
+</Tip>
+
+## Editor Integration
+
+The recommended way to use Prettier in day-to-day development is via the **Prettier - Code formatter** extension for Visual Studio Code (`esbenp.prettier-vscode`). Enable format-on-save in your workspace settings to apply formatting automatically every time you save a file:
+
+```json
+// .vscode/settings.json
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
+}
+```
+
+This ensures every file committed to version control is already formatted, eliminating formatting noise in pull request diffs.
+
+## EditorConfig
+
+Siget also includes an `.editorconfig` file at the project root. EditorConfig handles low-level editor settings — such as indentation style, indentation size, end-of-line character, and trailing newlines — before Prettier runs. The two tools complement each other: EditorConfig normalises what the editor inserts as you type, while Prettier reformats the full file on save.

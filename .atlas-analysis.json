@@ -1,0 +1,70 @@
+{
+  "projectType": "frontend",
+  "projectName": "Siget",
+  "projectDescription": "A minimal Angular 21 application starter template using Vitest for unit testing and Angular CLI for scaffolding, building, and serving.",
+  "theme": "luma",
+  "primaryColor": "#22f48d",
+  "lightColor": "#55fb8b",
+  "darkColor": "#c9fcd1",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "project-structure"]
+          },
+          {
+            "group": "Development",
+            "pages": ["development/serving", "development/components", "development/routing"]
+          },
+          {
+            "group": "Testing",
+            "pages": ["testing/unit-tests", "testing/e2e-tests"]
+          },
+          {
+            "group": "Building & Deploying",
+            "pages": ["building/build", "building/configuration"]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "CLI Commands",
+            "pages": ["reference/cli-serve", "reference/cli-build", "reference/cli-test", "reference/cli-generate"]
+          },
+          {
+            "group": "Configuration",
+            "pages": ["reference/angular-json", "reference/tsconfig", "reference/prettier"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Angular 21 with standalone components",
+    "Vitest for fast unit testing",
+    "Angular CLI scaffolding and code generation",
+    "SCSS styling support",
+    "Angular Router integration",
+    "Strict TypeScript configuration",
+    "Prettier code formatting",
+    "Production-optimized builds with budget enforcement"
+  ],
+  "publicApiSurface": [
+    "ng serve",
+    "ng build",
+    "ng test",
+    "ng generate component",
+    "ng generate directive",
+    "ng generate pipe",
+    "ng generate service",
+    "ng e2e",
+    "App component (app-root)",
+    "AppConfig (provideRouter, provideBrowserGlobalErrorListeners)",
+    "routes: Routes[]"
+  ]
+}

@@ -1,0 +1,100 @@
+---
+title: "ng generate — Angular CLI Code Scaffolding"
+sidebarTitle: "ng generate"
+description: "Scaffold components, services, pipes, guards, and more in Siget with ng generate. Covers all built-in Angular schematics, SCSS defaults, and practical usage examples."
+---
+
+The `ng generate` command (aliased as `ng g`) creates new code files for your Angular application using Angular schematics. Each schematic produces a consistent set of files — TypeScript class, HTML template, stylesheet, and spec file — wired up and ready to use. Siget configures SCSS as the default style format for all generated components, matching the `inlineStyleLanguage: "scss"` option set in `angular.json`.
+
+## Synopsis
+
+```bash
+ng generate <schematic> [name] [options]
+ng g <schematic> [name] [options]
+```
+
+## Schematics Reference
+
+| Schematic | Alias | Description |
+|---|---|---|
+| `component` | `c` | Standalone Angular component with template, style, and spec files |
+| `directive` | `d` | Angular attribute or structural directive |
+| `pipe` | `p` | Angular pipe for transforming values in templates |
+| `service` | `s` | Injectable Angular service |
+| `guard` | `g` | Route guard to control navigation |
+| `interceptor` | — | HTTP interceptor for request/response handling |
+| `resolver` | `r` | Route data resolver that prefetches data before navigation |
+| `module` | `m` | NgModule (optional in standalone-first Angular 21 apps) |
+
+## Examples
+
+```bash
+# Generate a component at src/app/features/user-profile/
+ng generate component features/user-profile
+
+# Same command using the alias
+ng g component features/user-profile
+
+# Generate an injectable service
+ng generate service services/auth
+
+# Generate a pipe for date formatting
+ng generate pipe pipes/format-date
+
+# Generate a functional route guard
+ng generate guard guards/auth --functional
+```
+
+## Generated Component Structure
+
+Running `ng generate component features/user-profile` produces the following files inside `src/app/`:
+
+```text
+src/app/features/user-profile/
+├── user-profile.component.ts
+├── user-profile.component.html
+├── user-profile.component.scss
+└── user-profile.component.spec.ts
+```
+
+<Note>
+  SCSS is the default style format for all generated components. This is controlled by the `schematics` section in `angular.json`:
+
+  ```json
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss"
+    }
+  }
+  ```
+
+  Every new component's stylesheet will be a `.scss` file, and the `inlineStyleLanguage` for the build is also set to `scss`.
+</Note>
+
+## Inline Template and Style Flags
+
+For small, self-contained components you can skip the separate HTML and SCSS files and keep everything in the TypeScript class file:
+
+| Flag | Description |
+|---|---|
+| `--inline-template` | Embed the template directly in the `@Component` decorator instead of a separate `.html` file |
+| `--inline-style` | Embed styles directly in the `@Component` decorator instead of a separate `.scss` file |
+
+```bash
+# Generate a compact component with no separate template or style files
+ng generate component shared/spinner --inline-template --inline-style
+```
+
+<Tip>
+  Run `ng generate --help` to see the full list of available schematics and their options at any time:
+
+  ```bash
+  ng generate --help
+  ```
+
+  You can also get option-level help for a specific schematic, for example:
+
+  ```bash
+  ng generate component --help
+  ```
+</Tip>

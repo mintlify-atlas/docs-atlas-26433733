@@ -1,20 +1,73 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Siget: Angular 21 Application Starter"
+sidebarTitle: "Home"
+description: "Siget is a minimal Angular 21 starter application with Vitest unit testing, Angular Router, SCSS, and strict TypeScript — ready to build on."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Siget is a modern Angular 21 application template built with Angular CLI v21.2.13. It ships with standalone components, Angular Router, SCSS styling, and Vitest for fast unit testing — giving you a clean, opinionated foundation to build production-ready Angular applications.
+
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Understand what Siget includes and how the project is structured before you start.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install dependencies, start the dev server, and have a running app in under two minutes.
+  </Card>
+  <Card title="Components" icon="puzzle-piece" href="/development/components">
+    Generate and build Angular standalone components with the Angular CLI.
+  </Card>
+  <Card title="Unit Testing" icon="flask" href="/testing/unit-tests">
+    Write and run unit tests with Vitest and Angular's TestBed harness.
+  </Card>
+</CardGroup>
+
+## What's included
+
+Siget provides a production-ready starting point for Angular development. Every major concern is already wired up so you can focus on building features.
+
+<CardGroup cols={3}>
+  <Card title="Angular 21" icon="angular">
+    Standalone components, signals, and the latest Angular platform APIs.
+  </Card>
+  <Card title="Vitest" icon="vial">
+    Lightning-fast unit testing with jsdom and Angular TestBed integration.
+  </Card>
+  <Card title="Angular Router" icon="route">
+    Client-side routing pre-configured with `provideRouter`.
+  </Card>
+  <Card title="SCSS" icon="paintbrush">
+    Component-scoped SCSS styles with global styles support.
+  </Card>
+  <Card title="Strict TypeScript" icon="shield-check">
+    Strict mode, `noImplicitOverride`, `noImplicitReturns`, and more.
+  </Card>
+  <Card title="Prettier" icon="wand-magic-sparkles">
+    Consistent code formatting with Angular HTML parser support.
+  </Card>
+</CardGroup>
+
+## Get started in three steps
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/kevinrodriguezmorales/siget.git
+    cd siget
+    ```
+  </Step>
+  <Step title="Install dependencies">
+    ```bash
+    npm install
+    ```
+  </Step>
+  <Step title="Start the development server">
+    ```bash
+    npm start
+    ```
+    Open your browser at `http://localhost:4200`. The app reloads automatically when you edit source files.
+  </Step>
+</Steps>
 
 <Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
+  Run `npm test` to execute the full Vitest unit test suite without leaving the terminal.
 </Tip>
-
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
